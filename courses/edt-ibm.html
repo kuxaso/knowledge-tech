@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Enterprise Design Thinking — IBM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/design-system.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a href="../index.html" class="hub-back">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    Knowledge Hub
+  </a>
+  <h1>Enterprise Design Thinking</h1>
+  <p>Guía completa del curso IBM</p>
+</div>
+
+<!-- NAV CHIPS -->
+<div class="nav-scroll">
+  <button class="nav-chip active" onclick="showSection('marco')">Marco</button>
+  <button class="nav-chip" onclick="showSection('usuario')">Usuario</button>
+  <button class="nav-chip" onclick="showSection('equipos')">Equipos</button>
+  <button class="nav-chip" onclick="showSection('reinvencion')">Reinvención</button>
+  <button class="nav-chip" onclick="showSection('problema')">Planteamiento</button>
+  <button class="nav-chip" onclick="showSection('patrocinadores')">Patrocinadores</button>
+  <button class="nav-chip" onclick="showSection('caso')">Caso Windsor</button>
+  <button class="nav-chip" onclick="showSection('plan')">Tu plan</button>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECCIÓN: MARCO -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="marco" class="section active">
+  <div class="hero">
+    <h2>¿Qué es Enterprise Design Thinking?</h2>
+    <p>Marco para equipos grandes y distribuidos. Tres componentes: <strong>Principios</strong> (norte diario), el <strong>Bucle</strong> (forma de trabajar) y las <strong>Claves</strong> (herramientas de alineación).</p>
+  </div>
+
+  <div class="sl">Los tres pilares</div>
+  <div class="card"><span class="pill pb">Principios</span><div class="card-title">Guías de trabajo diario</div><div class="card-body">Enfoque en el usuario · Equipos diversos y empoderados · Reinvención constante.</div></div>
+  <div class="card"><span class="pill pt">El Bucle</span><div class="card-title">Ciclo continuo</div><div class="card-body">Observar → Reflexionar → Crear. Itera para convertir ambigüedad en soluciones concretas.</div></div>
+  <div class="card"><span class="pill pa">Las Claves</span><div class="card-title">Herramientas de alineación</div><div class="card-body">Colinas, Reproducciones y Usuarios Patrocinadores.</div></div>
+
+  <div class="sl">El Bucle</div>
+  <div class="loop-col">
+    <div class="lbox"><div class="lt">Observar</div><div class="ls">Ir donde está el usuario. Ver lo que hacen, no solo lo que dicen.</div></div>
+    <div class="loop-arrow">↓</div>
+    <div class="lbox"><div class="lt">Reflexionar</div><div class="ls">Sintetizar aprendizajes. Compartir hallazgos. Sincronizar al equipo.</div></div>
+    <div class="loop-arrow">↓</div>
+    <div class="lbox"><div class="lt">Crear</div><div class="ls">Dar forma concreta a ideas. Prototipar. Probar. Iterar de nuevo.</div></div>
+  </div>
+
+  <div class="sl">Las Claves</div>
+  <div class="card"><span class="pill pp">Colinas</span><div class="card-body"><strong>Quién + Qué + Guau.</strong> Definen el destino sin dictar el cómo.</div></div>
+  <div class="card"><span class="pill pc">Reproducciones</span><div class="card-body">Presentaciones en forma de historia que comparten conocimiento del usuario con todo el equipo.</div></div>
+  <div class="card"><span class="pill pt">Usuarios patrocinadores</span><div class="card-body">Clientes reales que participan regularmente. Validan que el equipo va en la dirección correcta.</div></div>
+
+  <div class="sep"></div>
+  <div class="sl">Impacto demostrado (Forrester / IBM)</div>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-n">2×</div><div class="stat-l">Velocidad de lanzamiento</div></div>
+    <div class="stat"><div class="stat-n">300%</div><div class="stat-l">Retorno de inversión</div></div>
+    <div class="stat"><div class="stat-n">75%</div><div class="stat-l">Mayor eficiencia</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECCIÓN: PRINCIPIO 1 — USUARIO -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="usuario" class="section">
+  <div class="hero">
+    <h2>Principio 1 — Enfoque en el usuario</h2>
+    <p>Poner al usuario al centro de cada decisión, no la tecnología ni los requisitos del negocio.</p>
+  </div>
+
+  <div class="card">
+    <div class="tab-row">
+      <button class="tab active" onclick="switchTab(this,'u1')">¿Qué es?</button>
+      <button class="tab" onclick="switchTab(this,'u2')">Design research</button>
+      <button class="tab" onclick="switchTab(this,'u3')">Métodos</button>
+    </div>
+    <div id="u1" class="tc active">
+      <div class="ins"><div class="dot db2"></div><div class="ib"><strong>El usuario va al centro, siempre.</strong> La pregunta permanente: ¿qué problema real estamos resolviendo para qué persona específica?</div></div>
+      <div class="ins"><div class="dot db2"></div><div class="ib"><strong>Comprende el hoy para crear el futuro.</strong> No puedes mejorar la experiencia de tu usuario si no la comprendes claramente primero.</div></div>
+      <div class="ins"><div class="dot da2"></div><div class="ib"><strong>Todos hacemos suposiciones.</strong> El riesgo no es tenerlas, es no verificarlas. El despachador de camiones: el equipo asumió un usuario técnico; el real nunca tuvo formación en TI.</div></div>
+      <div class="qt"><div class="qtx">"No estás diseñando un florero, sino una mejor forma de disfrutar las flores en tu hogar."</div><div class="qta">— Video: Experiencias y design thinking</div></div>
+    </div>
+    <div id="u2" class="tc">
+      <div class="ins"><div class="dot dt2"></div><div class="ib"><strong>Design research</strong> genera conocimiento, comprensión y empatía hacia tus usuarios a través de la indagación y el descubrimiento.</div></div>
+      <div class="ins"><div class="dot dt2"></div><div class="ib"><strong>Empatía</strong> es comprender los sentimientos, pensamientos y experiencias de otra persona. No es simpatía; es ponerse en su lugar.</div></div>
+      <div class="ins"><div class="dot dt2"></div><div class="ib"><strong>5 Porqués:</strong> Toma el problema y pregúntate por qué 5 veces para identificar la verdadera necesidad humana detrás de él.</div></div>
+    </div>
+    <div id="u3" class="tc">
+      <div class="ac"><div class="act">Analiza a tus usuarios</div><div class="acb">Al revisar cualquier entregable, pregúntate qué pensaría el usuario al respecto. Luego aplica los 5 Porqués.</div></div>
+      <div class="ac"><div class="act">Aprende los conceptos básicos primero</div><div class="acb">Investiga o entrevista a un experto antes de hablar con usuarios. Llega con comprensión mínima del campo.</div></div>
+      <div class="ac"><div class="act">Mira lo que hay afuera</div><div class="acb">Videos de usuarios, reseñas y redes sociales son fuentes de observación remota valiosas.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECCIÓN: PRINCIPIO 2 — EQUIPOS -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="equipos" class="section">
+  <div class="hero">
+    <h2>Principio 2 — Equipos diversos y empoderados</h2>
+    <p>Un grupo con perspectivas variadas puede tomar mejores decisiones colectivas y alcanzar objetivos comunes.</p>
+  </div>
+
+  <div class="card">
+    <div class="tab-row">
+      <button class="tab active" onclick="switchTab(this,'e1')">¿Qué es?</button>
+      <button class="tab" onclick="switchTab(this,'e2')">Discrepar→Converger</button>
+      <button class="tab" onclick="switchTab(this,'e3')">En reuniones</button>
+      <button class="tab" onclick="switchTab(this,'e4')">Reproducciones</button>
+    </div>
+    <div id="e1" class="tc active">
+      <div class="ins"><div class="dot db2"></div><div class="ib"><strong>Diversidad = más ideas, mejores resultados.</strong> Cuanta más diversidad disciplinaria, más probabilidades de encontrar una solución innovadora.</div></div>
+      <div class="ins"><div class="dot db2"></div><div class="ib"><strong>La alineación requiere trabajo activo.</strong> No ocurre sola. Hay que dedicar tiempo regularmente a compartir el camino en equipo.</div></div>
+      <div class="ins"><div class="dot db2"></div><div class="ib"><strong>Colaboración:</strong> trabajar colectivamente hacia un objetivo común con la mente abierta a las ideas de los demás.</div></div>
+      <div class="ins"><div class="dot db2"></div><div class="ib"><strong>Alineación:</strong> estado de acuerdo y entendimiento en torno a una decisión grupal que incluye el seguimiento de esa decisión.</div></div>
+    </div>
+    <div id="e2" class="tc">
+      <div class="card" style="margin-bottom:10px;"><span class="pill pp">Discrepar</span><div class="card-body">Elabora tus propias ideas. Deja de lado lo obvio. Prioriza la cantidad sobre la calidad. Todos contribuyen, nadie filtra todavía.</div></div>
+      <div class="card"><span class="pill pt">Converger</span><div class="card-body">Emplea las ideas de los demás como base. Agrupa, etiqueta, construye. Llegan a un acuerdo sobre el camino que hay que seguir.</div></div>
+      <div class="qt"><div class="qtx">"Me dio toda la impresión de que era como una sesión de improvisación, como un conjunto de instrumentos."</div><div class="qta">— Video: Colaboración en acción</div></div>
+    </div>
+    <div id="e3" class="tc">
+      <div class="ac"><div class="act">Conversación en círculos</div><div class="acb">Pide a todos que escriban sus ideas en papel y se turnen para compartirlas. Rompe el loop verbal.</div></div>
+      <div class="ac"><div class="act">Solo hablan 1 o 2 personas</div><div class="acb">Organiza una votación silenciosa y anónima para dar voz a todos.</div></div>
+      <div class="ac"><div class="act">Falta de claridad</div><div class="acb">Usa una Reproducción para alinear. Las historias se quedan en la mente mucho mejor que los datos.</div></div>
+    </div>
+    <div id="e4" class="tc">
+      <div class="ins"><div class="dot dp2"></div><div class="ib"><strong>Las Reproducciones</strong> reúnen a las partes interesadas en un espacio seguro para intercambiar opiniones.</div></div>
+      <div class="tl">
+        <div class="tli"><div class="tld"></div><div class="tll">Al iniciar un proyecto</div><div class="tlb">¿Quiénes serán los usuarios? ¿Qué experiencia estamos tratando de mejorar y por qué?</div></div>
+        <div class="tli"><div class="tld"></div><div class="tll">Al decidir sobre el futuro</div><div class="tlb">¿Qué creemos que necesitan nuestros usuarios? ¿Cómo vamos a satisfacer esas necesidades?</div></div>
+        <div class="tli"><div class="tld"></div><div class="tll">Al revisar el progreso</div><div class="tlb">¿Logramos entregar valor? ¿Seguimos alineados como equipo?</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECCIÓN: PRINCIPIO 3 — REINVENCIÓN -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="reinvencion" class="section">
+  <div class="hero">
+    <h2>Principio 3 — Reinvención constante</h2>
+    <p>Prueba y aprendizaje continuos para mejorar la solución. Si asumes que todo es un prototipo, siempre serás indispensable.</p>
+  </div>
+
+  <div class="card">
+    <div class="tab-row">
+      <button class="tab active" onclick="switchTab(this,'r1')">¿Qué es?</button>
+      <button class="tab" onclick="switchTab(this,'r2')">Lluvia de ideas</button>
+      <button class="tab" onclick="switchTab(this,'r3')">Fracasa rápido</button>
+      <button class="tab" onclick="switchTab(this,'r4')">Vocabulario</button>
+    </div>
+    <div id="r1" class="tc active">
+      <div class="ins"><div class="dot dt2"></div><div class="ib"><strong>No es un estado de ánimo, es una práctica.</strong> Estar siempre abierto a desechar, refinar o mejorar tus ideas.</div></div>
+      <div class="ins"><div class="dot dt2"></div><div class="ib"><strong>El mundo cambia, las soluciones también.</strong> Lo que fue una buena idea puede quedar obsoleto cuando cambian los contextos, herramientas o usuarios.</div></div>
+      <div class="qt"><div class="qtx">"Nunca nos conformamos. Siempre podemos hacer las cosas mejor. Siempre podemos mejorar."</div><div class="qta">— Video: Reinvención constante</div></div>
+    </div>
+    <div id="r2" class="tc">
+      <div class="ins"><div class="dot dp2"></div><div class="ib"><strong>Cantidad antes que calidad.</strong> El objetivo inicial es generar ideas, no filtrarlas.</div></div>
+      <div class="ins"><div class="dot dp2"></div><div class="ib"><strong>Ideación en silencio primero.</strong> Todos escriben antes de compartir. Garantiza que cada perspectiva llegue a la mesa.</div></div>
+      <div class="ins"><div class="dot dp2"></div><div class="ib"><strong>Agrupa y etiqueta visualmente.</strong> Organiza ideas por similitud para crear temas y acelerar la conversación.</div></div>
+      <div class="ins"><div class="dot dp2"></div><div class="ib"><strong>Desarrolla las ideas de otros.</strong> La colaboración multiplica la ideación individual.</div></div>
+      <div class="wb"><div class="wt">Calentamiento: visualiza un cubo, colorea sus caras, rótalo, lánzalo, despliégalo. Activa la imaginación espacial antes de idear.</div></div>
+    </div>
+    <div id="r3" class="tc">
+      <div class="sl" style="margin-top:0;">El ciclo — desliza para ver los pasos →</div>
+      <div class="steps-scroll">
+        <div class="step"><div class="sn2">01</div><div class="st2">Prototipa</div><div class="sb2">Versión rápida y de baja fidelidad. No perfecta, útil para aprender.</div></div>
+        <div class="step"><div class="sn2">02</div><div class="st2">Muéstrala</div><div class="sb2">Llévala al usuario real, no a tu jefe ni a un colega.</div></div>
+        <div class="step"><div class="sn2">03</div><div class="st2">Escucha</div><div class="sb2">Lo que confunde al usuario es información valiosa, no un fracaso.</div></div>
+        <div class="step"><div class="sn2">04</div><div class="st2">Cambia</div><div class="sb2">Ajusta, descarta o reimagina. Luego repite el ciclo.</div></div>
+      </div>
+      <div class="qt" style="margin-top:12px;"><div class="qtx">"Probamos un prototipo de fidelidad media con desarrolladores reales. Los ingenieros tomaron esos comentarios y cambiaron la forma en que se entrenan las API."</div><div class="qta">— Caso Watson Visual Recognition / IBM</div></div>
+      <div class="ins" style="margin-top:10px;"><div class="dot dr2"></div><div class="ib"><strong>Fracasar temprano es barato.</strong> Un error en prototipo cuesta una reunión. En producción cuesta tiempo, dinero y credibilidad.</div></div>
+    </div>
+    <div id="r4" class="tc">
+      <div class="vg">
+        <div class="vc"><div class="vt">Reinvención constante</div><div class="vd">Prueba y aprendizaje continuos para mejorar la solución.</div></div>
+        <div class="vc"><div class="vt">Prototipo</div><div class="vd">Primer modelo inicial para aprender antes de construir la versión final.</div></div>
+        <div class="vc"><div class="vt">Idear</div><div class="vd">Crear nuevas ideas. Generar, no filtrar.</div></div>
+        <div class="vc"><div class="vt">Iterar</div><div class="vd">Modificar algo para mejorarlo gradualmente con el tiempo.</div></div>
+        <div class="vc"><div class="vt">Lluvia de ideas</div><div class="vd">Técnica donde la cantidad de ideas tiene prioridad sobre la calidad inicial.</div></div>
+        <div class="vc"><div class="vt">Fidelidad media</div><div class="vd">Suficiente para aprender del usuario, sin sobre-invertir en construcción.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECCIÓN: PLANTEAMIENTO DEL PROBLEMA -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="problema" class="section">
+  <div class="hero">
+    <h2>Planteamiento del problema</h2>
+    <p>Responde: ¿qué estás resolviendo, para quién y por qué? Es la base de las Colinas y alinea al equipo sin imponer una solución.</p>
+  </div>
+
+  <div class="card">
+    <div class="tab-row">
+      <button class="tab active" onclick="switchTab(this,'p1')">¿Qué es?</button>
+      <button class="tab" onclick="switchTab(this,'p2')">Evolución en 3 pasos</button>
+      <button class="tab" onclick="switchTab(this,'p3')">Para qué usarlo</button>
+    </div>
+    <div id="p1" class="tc active">
+      <div class="ins"><div class="dot db2"></div><div class="ib"><strong>Pone al usuario en el centro.</strong> Alinea al equipo en torno a un problema claro sin imponer la implementación ni una solución específica.</div></div>
+      <div class="ins"><div class="dot db2"></div><div class="ib"><strong>Es la base de las Colinas.</strong> Sin un planteamiento claro del problema, las Colinas carecen de fundamento real.</div></div>
+      <div class="ins"><div class="dot da2"></div><div class="ib"><strong>Es iterativo por naturaleza.</strong> Es difícil formularlo correctamente en el primer intento — y está bien.</div></div>
+      <div class="ins"><div class="dot db2"></div><div class="ib"><strong>Problemas empresariales ≠ problemas humanos.</strong> El primer paso del EDT es reorientar el requerimiento hacia una necesidad centrada en el usuario.</div></div>
+    </div>
+    <div id="p2" class="tc">
+      <div class="sl" style="margin-top:0;">Caso real: software de manufactura</div>
+      <div class="pb-row"><div class="pb-num">v1</div><div class="pb-body"><strong>"Necesitamos desarrollar un mejor software que detecte errores de proceso."</strong> ❌ Problema técnico. No identifica al usuario.</div></div>
+      <div class="pb-row"><div class="pb-num">v2</div><div class="pb-body"><strong>"Necesitamos proporcionar software de detección de errores a los ingenieros de gestión."</strong> ✓ Identifica al usuario. ❌ Sigue proponiendo una solución.</div></div>
+      <div class="pb-row"><div class="pb-num">v3</div><div class="pb-body"><strong>"Los ingenieros de gestión enfrentan dificultades para solucionar defectos debido a su visibilidad y contexto limitados sobre fallas de máquinas específicas."</strong> ✅ Usuario + contexto + necesidad real. Sin solución impuesta.</div></div>
+      <div class="wb"><div class="wt">Clave: mantente neutral respecto a las soluciones. El planteamiento describe el problema, no la respuesta.</div></div>
+    </div>
+    <div id="p3" class="tc">
+      <div class="ac"><div class="act">Como fuente de investigación</div><div class="acb">Genera preguntas que guían tu design research. ¿Qué necesitas observar para entender mejor este contexto?</div></div>
+      <div class="ac"><div class="act">Como estímulo para idear</div><div class="acb">Llévalo a una sesión de lluvia de ideas. Un problema bien formulado abre muchos caminos posibles.</div></div>
+      <div class="ac"><div class="act">Para alinear al equipo</div><div class="acb">Úsalo para que todos se alineen en torno a un objetivo común antes de diseñar o construir.</div></div>
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin:12px 0 6px;">Actividades recomendadas:</div>
+      <div class="badge-row">
+        <span class="badge">Mapa de empatía</span>
+        <span class="badge">Cuadrícula de priorización</span>
+        <span class="badge">Supuestos y preguntas</span>
+        <span class="badge">5 Porqués</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECCIÓN: USUARIOS PATROCINADORES -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="patrocinadores" class="section">
+  <div class="hero">
+    <h2>Usuarios patrocinadores</h2>
+    <p>Clientes externos o usuarios finales que representan tu público objetivo. Aportan regularmente su experiencia de campo al equipo.</p>
+  </div>
+
+  <div class="card">
+    <div class="tab-row">
+      <button class="tab active" onclick="switchTab(this,'up1')">Cómo reclutarlos</button>
+      <button class="tab" onclick="switchTab(this,'up2')">Ritmo de trabajo</button>
+      <button class="tab" onclick="switchTab(this,'up3')">Por qué funcionan</button>
+    </div>
+    <div id="up1" class="tc active">
+      <div class="ins"><div class="dot db2"></div><div class="ib">Parte de una lista de clientes o usuarios anteriores que ya hayan aceptado dar retroalimentación.</div></div>
+      <div class="ins"><div class="dot db2"></div><div class="ib">El primer contacto es personal: preséntate, explica el proyecto y pregunta si están disponibles.</div></div>
+      <div class="ins"><div class="dot db2"></div><div class="ib">Busca usuarios que representen tu público objetivo real, no solo los más accesibles.</div></div>
+      <div class="qt"><div class="qtx">"Poder observar de primera mano un nuevo producto mientras se desarrollaba fue una idea interesante porque, por lo general, los productos se nos ofrecen completamente listos."</div><div class="qta">— Matt, administrador de sistemas / usuario patrocinador</div></div>
+    </div>
+    <div id="up2" class="tc">
+      <div class="tl">
+        <div class="tli"><div class="tld"></div><div class="tll">Frecuencia</div><div class="tlb">2 sesiones al mes, ~1 hora cada una, durante 6 a 9 meses.</div></div>
+        <div class="tli"><div class="tld"></div><div class="tll">Qué se trabaja</div><div class="tlb">Comprensión del ámbito, flujo de trabajo diario, problemas reales y validación de suposiciones.</div></div>
+        <div class="tli"><div class="tld"></div><div class="tll">Cómo se usa la información</div><div class="tlb">Las citas se imprimen, clasifican por color y mapean. Se comparten con gerentes para transformar la forma de pensar.</div></div>
+        <div class="tli"><div class="tld"></div><div class="tll">Resultado posible</div><div class="tlb">El equipo puede cambiar por completo la orientación del proyecto. IBM pasó de "actualización con un clic" a una aplicación web completamente diferente.</div></div>
+      </div>
+    </div>
+    <div id="up3" class="tc">
+      <div class="ins"><div class="dot da2"></div><div class="ib"><strong>Destruyen suposiciones.</strong> IBM creyó que el producto era "actualización con un clic". Los usuarios revelaron que el problema real era la comunicación entre equipos.</div></div>
+      <div class="ins"><div class="dot da2"></div><div class="ib"><strong>Hacen al usuario parte del equipo.</strong> Las decisiones se toman con evidencia del campo, no con intuición interna.</div></div>
+      <div class="ins"><div class="dot da2"></div><div class="ib"><strong>Generan empatía organizacional.</strong> Escuchar citas reales en voz alta transforma la mentalidad de gerentes y stakeholders.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECCIÓN: CASO WINDSOR -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="caso" class="section">
+  <div class="hero">
+    <h2>Caso Windsor Airlines</h2>
+    <p>Análisis del personal de embarque aplicando el Bucle del EDT desde la observación hasta la Colina.</p>
+  </div>
+
+  <div class="card">
+    <div class="tab-row">
+      <button class="tab active" onclick="switchTab(this,'w1')">Observación</button>
+      <button class="tab" onclick="switchTab(this,'w2')">Insights</button>
+      <button class="tab" onclick="switchTab(this,'w3')">Colina + Planteamiento</button>
+    </div>
+    <div id="w1" class="tc active">
+      <div class="ins"><div class="dot db2"></div><div class="ib"><strong>Multitasking extremo:</strong> Atiende pasajeros urgentes, coordina con María, usa el intercomunicador, gestiona listas de espera — todo en 10 minutos.</div></div>
+      <div class="ins"><div class="dot db2"></div><div class="ib"><strong>Información fragmentada:</strong> Pregunta manualmente cuántos pasajeros faltan, lista de espera, equipaje. Sin panel unificado.</div></div>
+      <div class="ins"><div class="dot db2"></div><div class="ib"><strong>Comunicación crítica verbal:</strong> La alerta de alergia al maní de Frank Russo se transmite de persona a persona. Sin respaldo automático.</div></div>
+      <div class="ins"><div class="dot db2"></div><div class="ib"><strong>La tensión es sistémica.</strong> 10 minutos para cerrar con múltiples situaciones simultáneas — es la norma diaria, no la excepción.</div></div>
+    </div>
+    <div id="w2" class="tc">
+      <div class="ins"><div class="dot dt2"></div><div class="ib"><strong>El problema real no es la velocidad,</strong> sino la falta de visibilidad unificada en tiempo real sobre todos los elementos del cierre de puerta.</div></div>
+      <div class="ins"><div class="dot dr2"></div><div class="ib"><strong>El costo humano es visible:</strong> Los Fink se pierden la graduación de su hija. El personal quiere ayudar pero está limitado por sus herramientas.</div></div>
+      <div class="ins"><div class="dot da2"></div><div class="ib"><strong>Suposición a validar:</strong> ¿Una herramienta unificada reduciría los errores, o el problema es de proceso operativo? Solo se responde observando.</div></div>
+    </div>
+    <div id="w3" class="tc">
+      <div class="cb2">
+        <div class="cl">Planteamiento del problema</div>
+        <div class="cx">Los agentes de puerta de embarque enfrentan dificultades para gestionar el cierre del vuelo con precisión y a tiempo, debido a que la información crítica (tránsito, lista de espera, equipaje y alertas médicas) está fragmentada en múltiples canales y personas.</div>
+      </div>
+      <div class="cb2">
+        <div class="cl">Colina borrador — Quién + Qué + Guau</div>
+        <div class="cx"><strong>Quién:</strong> El agente de puerta de embarque<br><strong>Qué:</strong> puede gestionar el cierre del vuelo desde una sola pantalla con toda la información en tiempo real<br><strong>Guau:</strong> sin tener que preguntar a otros sistemas o personas para tomar decisiones críticas en los últimos 10 minutos</div>
+      </div>
+      <p style="font-size:12px;color:var(--text2);">Ambos necesitan validación con usuarios reales antes de construir cualquier solución.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECCIÓN: TU PLAN -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="plan" class="section">
+  <div class="hero">
+    <h2>Tu plan de acción</h2>
+    <p>8 oportunidades de mejora personales para adoptar correctamente la metodología.</p>
+  </div>
+
+  <div class="mej"><div class="mjt">1. Pregunta "¿por qué?" antes de definir la solución</div><div class="mjb">Sin esa pregunta, solo estás cumpliendo un trámite. Si no te motiva la razón, actúas por inercia.</div></div>
+  <div class="mej"><div class="mjt">2. Reformula problemas empresariales en problemas humanos</div><div class="mjb">La próxima vez que recibas un requerimiento, pregúntate: ¿quién es el usuario real, qué necesita y por qué?</div></div>
+  <div class="mej"><div class="mjt">3. Aguanta más tiempo en observación</div><div class="mjb">El caso del aeropuerto: el problema visible es velocidad, el real es visibilidad. Solo la observación lo habría revelado.</div></div>
+  <div class="mej"><div class="mjt">4. Aprende a facilitar una sesión de lluvia de ideas</div><div class="mjb">Define la pregunta, da tiempo de silencio, agrupa y etiqueta. Cuando la reunión dé vueltas en círculos, usa papel.</div></div>
+  <div class="mej"><div class="mjt">5. Escribe un planteamiento del problema antes de cada proyecto</div><div class="mjb">Úsalo para generar preguntas de investigación, alinear al equipo y disparar la lluvia de ideas.</div></div>
+  <div class="mej"><div class="mjt">6. Prototipa antes de construir — fracasa rápido y barato</div><div class="mjb">El caso Watson: un prototipo de fidelidad media puede cambiar el producto final antes de que sea demasiado tarde.</div></div>
+  <div class="mej"><div class="mjt">7. Identifica a tus Usuarios Patrocinadores desde el inicio</div><div class="mjb">¿Quién podría ser tu "Matt"? Sin ellos, las decisiones se basan en suposiciones que nadie verificó.</div></div>
+  <div class="mej"><div class="mjt">8. Usa historias para alinear a tu equipo</div><div class="mjb">Los datos no cambian mentalidades, las historias sí. La próxima vez que necesites alinear, narra en lugar de reportar.</div></div>
+
+  <div class="sep"></div>
+  <div class="sl">Impacto demostrado (Forrester / IBM)</div>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-n">2×</div><div class="stat-l">Velocidad de lanzamiento</div></div>
+    <div class="stat"><div class="stat-n">300%</div><div class="stat-l">Retorno de inversión</div></div>
+    <div class="stat"><div class="stat-n">75%</div><div class="stat-l">Mayor eficiencia</div></div>
+  </div>
+</div>
+
+<div class="bottom-safe"></div>
+
+<script>
+function showSection(id, fromBtn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-chip').forEach(c=>c.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btn = fromBtn || document.querySelector(`.nav-chip[onclick*="'${id}'"]`);
+  if(btn) btn.classList.add('active');
+  history.replaceState(null,'','#'+id);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function switchTab(btn,id){
+  const card=btn.closest('.card');
+  card.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  card.querySelectorAll('.tc').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+// Navigate to section from URL hash on load
+(function(){
+  const hash=(location.hash||'').replace('#','');
+  const sections=['marco','usuario','equipos','reinvencion','problema','patrocinadores','caso','plan'];
+  if(hash && sections.includes(hash)) showSection(hash);
+})();
+</script>
+</body>
+</html>

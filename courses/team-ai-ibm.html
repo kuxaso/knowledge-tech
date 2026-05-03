@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Team Essentials for Designing AI — IBM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/design-system.css">
+<style>
+  /* ── Teal accent override ── */
+  :root {
+    --blue:  #22C990;
+    --bbg:   rgba(34,201,144,0.14);
+    --btx:   #7EE5C0;
+    --acc:   #22C990;
+  }
+  .nav-chip.active {
+    background: rgba(15,110,84,0.22);
+    color: #6EE7C0;
+    border-color: rgba(15,110,84,0.4);
+  }
+
+  /* ── Dot aliases ── */
+  .dt{background:var(--acc);}
+  .db{background:#3B8EF0;}
+  .da{background:var(--amber);}
+  .dr{background:#F06060;}
+  .dp{background:var(--purp);}
+
+  /* ── Hero variants ── */
+  .hero-teal::before{background:linear-gradient(to bottom,var(--acc),#3B8EF0);}
+
+  /* ── Quote variants ── */
+  .qt-teal{border-left-color:var(--acc);}
+  .wb-red{background:var(--rbg);border-left-color:#F06060;}
+  .wb-red .wt{color:var(--rtx);}
+  .wb-teal{background:var(--tbg);border-left-color:var(--acc);}
+  .wb-teal .wt{color:var(--ttx);}
+
+  /* ── 2-col grid ── */
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+  /* ── 5-pillars grid ── */
+  .pillars{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .pillar{background:var(--bg3);border-radius:var(--rsm);padding:11px 12px;border-left:3px solid var(--acc);}
+  .pillar-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px;}
+  .pillar-body{font-size:11px;color:var(--text2);line-height:1.45;}
+
+  /* ── Role card ── */
+  .role-card{background:var(--bg2);border-radius:var(--rsm);padding:12px 14px;border:1px solid var(--border);margin-bottom:8px;display:flex;gap:12px;align-items:flex-start;}
+  .role-icon{font-size:20px;flex-shrink:0;}
+  .role-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px;}
+  .role-body{font-size:12px;color:var(--text2);line-height:1.5;}
+
+  /* ── Principle card ── */
+  .pc{background:var(--bg3);border-radius:var(--rsm);padding:12px 13px;margin-bottom:8px;border-left:3px solid var(--acc);}
+  .pc-title{font-size:12px;font-weight:700;color:var(--btx);margin-bottom:5px;}
+  .pc-body{font-size:12px;color:var(--text2);line-height:1.55;}
+  .pc-body strong{color:var(--text);}
+
+  /* ── Bias example ── */
+  .bias-ex{background:var(--rbg);border-radius:var(--rsm);padding:10px 12px;margin-top:6px;border-left:3px solid #F06060;}
+  .bias-label{font-size:10px;font-weight:700;color:var(--rtx);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;}
+  .bias-text{font-size:12px;color:var(--rtx);line-height:1.5;}
+
+  /* ── Hill template ── */
+  .hill{background:var(--bg3);border-radius:var(--rsm);padding:13px;margin-bottom:8px;}
+  .hill-row{display:flex;gap:8px;align-items:baseline;margin-bottom:5px;}
+  .hill-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--acc);min-width:42px;}
+  .hill-val{font-size:13px;color:var(--text);line-height:1.4;}
+  .hill-note{font-size:11px;color:var(--text3);font-style:italic;margin-top:4px;}
+
+  /* ── Trust dial ── */
+  .trust-dial{background:var(--bbg);border-radius:var(--rsm);padding:14px;margin:10px 0;border:1px solid rgba(34,201,144,0.2);}
+  .trust-row{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+  .trust-label{font-size:12px;color:var(--btx);font-weight:600;min-width:80px;}
+  .trust-bar{flex:1;height:6px;border-radius:3px;background:var(--bg4);}
+  .trust-fill{height:100%;border-radius:3px;background:var(--acc);}
+
+  /* ── Mental model gap ── */
+  .gap-box{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:10px 0;}
+  .gap-side{background:var(--bg3);border-radius:var(--rsm);padding:10px;text-align:center;}
+  .gap-side-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:4px;}
+  .gap-side-text{font-size:12px;color:var(--text2);line-height:1.4;}
+  .gap-arrow{font-size:18px;color:var(--text3);}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="../index.html" class="hub-back">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    Knowledge Hub
+  </a>
+  <h1>Team Essentials for Designing AI</h1>
+  <p>IBM · Diseño de soluciones de IA centrado en el usuario</p>
+</div>
+
+<div class="nav-scroll">
+  <button class="nav-chip active" onclick="showSection('fundamentos')">Fundamentos</button>
+  <button class="nav-chip" onclick="showSection('principios')">Principios IA</button>
+  <button class="nav-chip" onclick="showSection('responsable')">IA Responsable</button>
+  <button class="nav-chip" onclick="showSection('confianza')">Confianza</button>
+  <button class="nav-chip" onclick="showSection('modelos')">Modelos Mentales</button>
+  <button class="nav-chip" onclick="showSection('equipo')">Equipo</button>
+  <button class="nav-chip" onclick="showSection('aplicacion')">Aplicación</button>
+</div>
+
+<!-- ══════════════════════════ FUNDAMENTOS ══════════════════════════ -->
+<div id="fundamentos" class="section active">
+  <div class="hero hero-teal">
+    <h2>Por qué la IA necesita diseño humano</h2>
+    <p>La inteligencia artificial opera con probabilidades, no certezas. Su opacidad genera desconfianza. Sin diseño humano intencional, los sistemas de IA pueden ser poderosos pero inútiles — o peor, dañinos.</p>
+  </div>
+
+  <div class="qt qt-teal">
+    <div class="qtx">"El equipo de diseño es tan crítico para un sistema de IA como el equipo de ingeniería. Uno construye la tecnología; el otro asegura que la tecnología sirva a los humanos."</div>
+    <div class="qta">— IBM Enterprise Design Thinking</div>
+  </div>
+
+  <div class="sl">El desafío único de la IA</div>
+  <div class="g2">
+    <div class="card">
+      <div class="sl">Ingeniería</div>
+      <ul class="bl">
+        <li>Determinista: misma entrada → misma salida</li>
+        <li>Errores predecibles y reproducibles</li>
+        <li>Lógica explícita en código</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="sl">IA</div>
+      <ul class="bl">
+        <li>Probabilística: respuestas con grados de certeza</li>
+        <li>Errores difíciles de predecir y reproducir</li>
+        <li>Razonamiento opaco ("caja negra")</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wb wb-teal">
+    <div class="wi">💡</div>
+    <div>
+      <div class="wt">La clave del diseño para IA</div>
+      <div class="wm">No diseñamos <em>la</em> IA — diseñamos la <strong>experiencia</strong> alrededor de la IA. El modelo es un ingrediente, no el producto.</div>
+    </div>
+  </div>
+
+  <div class="sl">Ciclo virtuoso: IA + Humanos</div>
+  <div class="tl">
+    <div class="tli"><div class="tld"></div><div class="tll">Los humanos aportan</div><div class="tlb">Datos de entrenamiento, retroalimentación, correcciones y juicio contextual que la IA no puede generar sola.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tll">La IA aporta</div><div class="tlb">Velocidad de procesamiento, identificación de patrones en grandes volúmenes y consistencia que los humanos no pueden mantener.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tll">Resultado</div><div class="tlb">Un sistema que se vuelve más inteligente con cada interacción humana, y libera a los humanos para tareas de mayor valor.</div></div>
+  </div>
+
+  <div class="sl">Tres preguntas antes de cualquier proyecto de IA</div>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-title">¿Por qué IA?</div>
+      <div class="pillar-body">¿Qué valor agrega la IA que no puede lograrse con software tradicional?</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-title">¿Para quién?</div>
+      <div class="pillar-body">¿Quién usará el sistema y qué necesita de él para confiarle decisiones?</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-title">¿Qué podría fallar?</div>
+      <div class="pillar-body">¿Qué sesgos, errores o daños podrían producirse si el sistema funciona "como se diseñó"?</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-title">¿Cómo se mejora?</div>
+      <div class="pillar-body">¿Cómo recopilamos retroalimentación del usuario para refinar el modelo continuamente?</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ PRINCIPIOS ══════════════════════════ -->
+<div id="principios" class="section">
+  <div class="hero">
+    <h2>Principios de diseño para IA</h2>
+    <p>Tres principios fundamentales que todo sistema de IA centrado en el usuario debe cumplir: Transparencia, Control y Calibración.</p>
+  </div>
+
+  <div class="pc">
+    <div class="pc-title">🔍 Transparencia</div>
+    <div class="pc-body">Sé siempre claro sobre qué puede y qué <strong>no puede</strong> hacer la IA. El usuario debe saber cuándo interactúa con un sistema de IA, cuándo la IA está tomando o influyendo en una decisión, y qué datos se usan para generar la respuesta.</div>
+  </div>
+
+  <div class="pc">
+    <div class="pc-title">🎮 Control del usuario</div>
+    <div class="pc-body">El usuario debe poder <strong>guiar, corregir y anular</strong> la IA en cualquier momento. Ninguna decisión de alto impacto debe ser irreversible sin intervención humana posible. Diseña siempre una "salida de emergencia" visible.</div>
+  </div>
+
+  <div class="pc">
+    <div class="pc-title">📊 Calibración de confianza</div>
+    <div class="pc-body">Comunica cuán segura está la IA de su respuesta. Una recomendación incierta comunicada como certeza genera <strong>malas decisiones</strong>. Muestra niveles de confianza, intervalos de probabilidad o indicadores de "baja certeza" cuando corresponda.</div>
+  </div>
+
+  <div class="sl">Transparencia en la práctica</div>
+  <div class="tl">
+    <div class="tli"><div class="tld"></div><div class="tll">Revela el "por qué"</div><div class="tlb">Cuando la IA hace una recomendación, muestra los factores que la llevaron a esa conclusión ("Te recomendamos X porque…").</div></div>
+    <div class="tli"><div class="tld"></div><div class="tll">Identifica la fuente</div><div class="tlb">Deja claro si una respuesta proviene de un modelo de IA, de un humano o de una combinación. No embajes la IA como humano.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tll">Comunica las limitaciones</div><div class="tlb">Si el sistema de IA no tiene suficientes datos para una consulta, dilo explícitamente en lugar de inventar una respuesta.</div></div>
+  </div>
+
+  <div class="sl">Control del usuario — niveles de autonomía</div>
+  <div class="trust-dial">
+    <div class="trust-row">
+      <div class="trust-label">IA decide</div>
+      <div class="trust-bar"><div class="trust-fill" style="width:95%"></div></div>
+      <span style="font-size:11px;color:var(--rtx);">⚠ Alto riesgo</span>
+    </div>
+    <div class="trust-row">
+      <div class="trust-label">IA sugiere</div>
+      <div class="trust-bar"><div class="trust-fill" style="width:60%"></div></div>
+      <span style="font-size:11px;color:var(--atx);">Equilibrio</span>
+    </div>
+    <div class="trust-row">
+      <div class="trust-label">Humano decide</div>
+      <div class="trust-bar"><div class="trust-fill" style="width:10%"></div></div>
+      <span style="font-size:11px;color:var(--btx);">✓ Control total</span>
+    </div>
+    <p style="font-size:11px;color:var(--text3);margin-top:8px;">Para decisiones de alto impacto (salud, finanzas, seguridad), el humano siempre debe tener la última palabra.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════ IA RESPONSABLE ══════════════════════════ -->
+<div id="responsable" class="section">
+  <div class="hero">
+    <h2>IA Responsable</h2>
+    <p>Un sistema de IA no es solo correcto técnicamente — debe ser responsable. IBM define cinco dimensiones que todo sistema de IA debe cumplir para ser confiable y ético.</p>
+  </div>
+
+  <div class="sl">Las 5 dimensiones de la IA Responsable</div>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-title">⚖️ Equidad</div>
+      <div class="pillar-body">El sistema trata de manera consistente a todos los grupos. No discrimina por raza, género, edad u otros atributos protegidos.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-title">🔍 Explicabilidad</div>
+      <div class="pillar-body">El sistema puede explicar por qué tomó una decisión en términos comprensibles para los usuarios y reguladores.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-title">🛡️ Robustez</div>
+      <div class="pillar-body">El sistema funciona de forma confiable bajo condiciones adversas, ataques o datos inesperados sin fallar peligrosamente.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-title">🔒 Privacidad</div>
+      <div class="pillar-body">El sistema protege los datos personales de los usuarios y cumple con regulaciones de privacidad (GDPR, CCPA, etc.).</div>
+    </div>
+  </div>
+  <div class="pillar" style="margin-top:8px;border-color:var(--acc)">
+    <div class="pillar-title">📢 Transparencia (dimensión 5)</div>
+    <div class="pillar-body">Los usuarios entienden cuándo y cómo se usa la IA. La organización puede rendir cuentas sobre las decisiones del sistema.</div>
+  </div>
+
+  <div class="sl">Sesgo algorítmico</div>
+  <div class="qt">
+    <div class="qtx">El sesgo en un modelo de IA no es un bug — es una característica. Todos los modelos aprenden los sesgos presentes en sus datos de entrenamiento. La pregunta no es si hay sesgo, sino qué sesgos tiene y cómo los gestionamos.</div>
+  </div>
+
+  <div class="card">
+    <div class="sl">Tipos de sesgo</div>
+    <div class="bias-ex">
+      <div class="bias-label">Sesgo histórico</div>
+      <div class="bias-text">Los datos reflejan desigualdades del pasado. Un modelo de contratación entrenado en hires históricas puede aprender que ciertos perfiles demográficos "no son contratados" aunque eso sea un sesgo social, no una realidad objetiva.</div>
+    </div>
+    <div class="bias-ex" style="margin-top:8px;">
+      <div class="bias-label">Sesgo de representación</div>
+      <div class="bias-text">Si el conjunto de entrenamiento no representa a todos los usuarios (ej. datos médicos solo de hombres adultos blancos), el modelo tendrá peor desempeño en grupos subrepresentados.</div>
+    </div>
+    <div class="bias-ex" style="margin-top:8px;">
+      <div class="bias-label">Sesgo de medición</div>
+      <div class="bias-text">La métrica que optimizamos no capta lo que realmente importa. Un modelo de crédito que optimiza repago puede penalizar a comunidades que históricamente tuvieron menos acceso al crédito formal.</div>
+    </div>
+  </div>
+
+  <div class="wb wb-teal" style="margin-top:12px;">
+    <div class="wi">⚙️</div>
+    <div>
+      <div class="wt">Checklist de equidad mínimo</div>
+      <div class="wm">¿Evaluaste el desempeño del modelo separado por grupos demográficos? ¿El error se distribuye equitativamente? ¿Hay grupos que reciben peores resultados de forma sistemática?</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ CONFIANZA ══════════════════════════ -->
+<div id="confianza" class="section">
+  <div class="hero">
+    <h2>Construir confianza del usuario en IA</h2>
+    <p>La confianza no se declara — se diseña. No basta con afirmar que el sistema es confiable. Cada interacción debe construir o reforzar la confianza del usuario.</p>
+  </div>
+
+  <div class="qt qt-teal">
+    <div class="qtx">"Un sistema en el que el usuario confía demasiado es tan peligroso como uno en el que no confía nada. El objetivo es la confianza calibrada."</div>
+    <div class="qta">— IBM Team Essentials for Designing AI</div>
+  </div>
+
+  <div class="sl">Los tres pilares de la confianza en IA</div>
+  <div class="tl">
+    <div class="tli"><div class="tld"></div><div class="tll">Transparencia</div><div class="tlb">El usuario entiende qué hace la IA, qué información usa y por qué produce ese resultado. No hay sorpresas.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tll">Control</div><div class="tlb">El usuario puede intervenir, corregir o revertir las acciones de la IA. Siente que está a cargo, no a merced del sistema.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tll">Honestidad sobre la incertidumbre</div><div class="tlb">Cuando la IA no sabe, lo dice. Un sistema que admite sus limitaciones es más confiable que uno que siempre aparenta seguridad.</div></div>
+  </div>
+
+  <div class="sl">Confianza excesiva vs. confianza insuficiente</div>
+  <div class="g2">
+    <div class="card">
+      <div class="sl">Sobre-confianza</div>
+      <ul class="bl">
+        <li>Usuario delega decisiones críticas sin revisar</li>
+        <li>No detecta cuando la IA se equivoca</li>
+        <li>Mayor daño cuando el sistema falla</li>
+      </ul>
+      <div class="badge badge-r">Riesgo ALTO</div>
+    </div>
+    <div class="card">
+      <div class="sl">Sub-confianza</div>
+      <ul class="bl">
+        <li>Usuario rechaza buenas recomendaciones</li>
+        <li>No adopta el sistema → inversión perdida</li>
+        <li>Peor experiencia que sin IA</li>
+      </ul>
+      <div class="badge badge-a">Riesgo MEDIO</div>
+    </div>
+  </div>
+
+  <div class="sl">Patrones de diseño para generar confianza</div>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-title">Explica tus razones</div>
+      <div class="pillar-body">Muestra los factores que influyeron en la recomendación. "Te recomendamos X porque tu historial muestra Y."</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-title">Muestra la incertidumbre</div>
+      <div class="pillar-body">Usa indicadores de confianza ("Alta certeza", "Estimación preliminar") en lugar de presentar todo con la misma seguridad.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-title">Presenta alternativas</div>
+      <div class="pillar-body">Ofrece opciones, no solo una respuesta. "También podrías considerar…" da control al usuario.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-title">Confirma antes de actuar</div>
+      <div class="pillar-body">Para acciones de alto impacto, pide confirmación explícita. El usuario siente que puede detener el sistema.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ MODELOS MENTALES ══════════════════════════ -->
+<div id="modelos" class="section">
+  <div class="hero">
+    <h2>Modelos mentales del usuario sobre IA</h2>
+    <p>Lo que el usuario cree que hace la IA rara vez coincide con la realidad. El diseño debe cerrar esa brecha de expectativas para que la experiencia sea predecible y confiable.</p>
+  </div>
+
+  <div class="sl">La brecha de expectativas</div>
+  <div class="gap-box">
+    <div class="gap-side">
+      <div class="gap-side-label">Modelo mental del usuario</div>
+      <div class="gap-side-text">"La IA lo sabe todo / es omnisciente"</div>
+    </div>
+    <div class="gap-arrow">⟺</div>
+    <div class="gap-side">
+      <div class="gap-side-label">Realidad del sistema</div>
+      <div class="gap-side-text">Patrón estadístico entrenado en datos específicos con límites claros</div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:var(--text3);text-align:center;margin-top:-4px;margin-bottom:12px;">Esta brecha genera frustraciones cuando el sistema falla en algo "que debería saber".</p>
+
+  <div class="sl">Antropomorfización de la IA</div>
+  <div class="qt qt-teal">
+    <div class="qtx">Cuando nombramos a la IA (Alexa, Siri, Watson), cuando le damos voz y personalidad, los usuarios automáticamente proyectan características humanas: intenciones, emociones, sentido común. Esto genera expectativas que el sistema no puede cumplir.</div>
+  </div>
+
+  <div class="card">
+    <div class="sl">Consecuencias de la antropomorfización</div>
+    <ul class="bl">
+      <li><strong>Mayor decepción cuando falla:</strong> si "ella" (la IA) no entiende algo obvio, el usuario se siente frustrado, no solo inconveniente.</li>
+      <li><strong>Atribución de intención:</strong> "el sistema quiere engañarme" en lugar de "el sistema cometió un error".</li>
+      <li><strong>Confianza irreal:</strong> el usuario asume capacidades que la IA no tiene porque "parece tan inteligente".</li>
+      <li><strong>Dependencia emocional:</strong> en asistentes conversacionales, algunos usuarios desarrollan vínculos que pueden ser problemáticos.</li>
+    </ul>
+  </div>
+
+  <div class="wb wb-teal">
+    <div class="wi">🎯</div>
+    <div>
+      <div class="wt">Cómo cerrar la brecha de expectativas</div>
+      <div class="wm">Diseña el onboarding para establecer expectativas correctas. Muestra los límites del sistema temprano. Usa lenguaje que refleje capacidades reales ("el sistema sugiere" en lugar de "el sistema sabe").</div>
+    </div>
+  </div>
+
+  <div class="sl">Tipos de modelos mentales frecuentes</div>
+  <div class="tl">
+    <div class="tli"><div class="tld"></div><div class="tll">"La IA es un motor de búsqueda"</div><div class="tlb">El usuario cree que la IA recupera información existente, no que genera respuestas nuevas. Frustración cuando la IA "inventa" datos.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tll">"La IA es un experto humano"</div><div class="tlb">El usuario espera sentido común, contexto cultural y juicio ético que los modelos no tienen de forma innata.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tll">"La IA siempre aprende de mí"</div><div class="tlb">El usuario cree que sus correcciones mejoran el modelo en tiempo real. En la mayoría de sistemas, no es así.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tll">"La IA es neutral"</div><div class="tlb">El usuario asume que la IA no tiene sesgos porque "es matemática". El sesgo algorítmico es una realidad documentada.</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ EQUIPO ══════════════════════════ -->
+<div id="equipo" class="section">
+  <div class="hero">
+    <h2>El equipo de diseño de IA</h2>
+    <p>Un proyecto de IA exitoso requiere perspectivas que van más allá de la ingeniería. El diseño, la ética y el conocimiento del dominio son tan críticos como el modelo en sí.</p>
+  </div>
+
+  <div class="role-card">
+    <div class="role-icon">🎨</div>
+    <div>
+      <div class="role-title">Diseñador de IA (AI UX Designer)</div>
+      <div class="role-body">Diseña la experiencia alrededor del sistema de IA. Define cómo se comunica la incertidumbre, cómo se entrega el control al usuario y cómo se construye confianza en cada interacción. Lidera el diseño de transparencia.</div>
+    </div>
+  </div>
+
+  <div class="role-card">
+    <div class="role-icon">⚙️</div>
+    <div>
+      <div class="role-title">Ingeniero de Machine Learning</div>
+      <div class="role-body">Construye, entrena y optimiza los modelos. Comprende las limitaciones técnicas del sistema (qué puede y no puede hacer el modelo). Colabora con el diseñador para comunicar correctamente esas limitaciones al usuario.</div>
+    </div>
+  </div>
+
+  <div class="role-card">
+    <div class="role-icon">🧠</div>
+    <div>
+      <div class="role-title">Experto del dominio</div>
+      <div class="role-body">Aporta el conocimiento del contexto en que opera el sistema (medicina, finanzas, legal, etc.). Es el árbitro de si las recomendaciones de la IA son correctas en el mundo real, no solo estadísticamente válidas.</div>
+    </div>
+  </div>
+
+  <div class="role-card">
+    <div class="role-icon">⚖️</div>
+    <div>
+      <div class="role-title">Especialista en ética de IA</div>
+      <div class="role-body">Evalúa el impacto del sistema en distintos grupos y comunidades. Identifica sesgos en los datos y en el diseño. Asegura que el sistema cumpla con las 5 dimensiones de IA Responsable. Voz de los afectados en el equipo.</div>
+    </div>
+  </div>
+
+  <div class="role-card">
+    <div class="role-icon">📦</div>
+    <div>
+      <div class="role-title">Product Manager de IA</div>
+      <div class="role-body">Define las Colinas (Hills) del producto de IA. Balancea el valor de negocio, las necesidades del usuario y las restricciones técnicas. Gestiona las expectativas sobre lo que la IA puede entregar en el tiempo disponible.</div>
+    </div>
+  </div>
+
+  <div class="wb wb-teal">
+    <div class="wi">🤝</div>
+    <div>
+      <div class="wt">El equipo mínimo viable</div>
+      <div class="wm">En proyectos pequeños, una persona puede cubrir más de un rol. Sin embargo, la perspectiva de ética y la del experto del dominio nunca deben ser la misma persona que construye el modelo — el sesgo de confirmación es demasiado alto.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ APLICACIÓN ══════════════════════════ -->
+<div id="aplicacion" class="section">
+  <div class="hero">
+    <h2>Aplicación: Colinas para IA</h2>
+    <p>Las Colinas (Hills) del Enterprise Design Thinking se adaptan para definir con precisión qué valor agrega la IA — no solo qué funciona, sino por qué la IA es necesaria para lograrlo.</p>
+  </div>
+
+  <div class="qt qt-teal">
+    <div class="qtx">Una Colina para IA es diferente de una Colina normal: el "Guau" debe responder explícitamente qué puede hacer la IA que no sería posible (o práctico) sin ella.</div>
+  </div>
+
+  <div class="sl">Estructura de una Colina para IA</div>
+  <div class="hill">
+    <div class="hill-row">
+      <div class="hill-label">QUIÉN</div>
+      <div class="hill-val">El usuario o rol que se beneficia directamente</div>
+    </div>
+    <div class="hill-row">
+      <div class="hill-label">QUÉ</div>
+      <div class="hill-val">La acción o tarea que el usuario puede realizar</div>
+    </div>
+    <div class="hill-row">
+      <div class="hill-label">GUAU</div>
+      <div class="hill-val">El resultado diferencial — qué hace la IA que transforma la experiencia</div>
+    </div>
+    <div class="hill-note">El Guau debe incluir la contribución específica de la IA (velocidad, escala, personalización, predicción…)</div>
+  </div>
+
+  <div class="sl">Ejemplo: sin IA vs. con IA</div>
+  <div class="hill">
+    <div class="hill-row"><div class="hill-label" style="color:var(--text3)">SIN IA</div></div>
+    <div class="hill-row">
+      <div class="hill-label">QUIÉN</div>
+      <div class="hill-val">Un agente de soporte técnico</div>
+    </div>
+    <div class="hill-row">
+      <div class="hill-label">QUÉ</div>
+      <div class="hill-val">Resuelve tickets de soporte de clientes</div>
+    </div>
+    <div class="hill-row">
+      <div class="hill-label">GUAU</div>
+      <div class="hill-val">En menos de 4 horas en el 90% de los casos</div>
+    </div>
+  </div>
+
+  <div class="hill" style="border-left:2px solid var(--acc);">
+    <div class="hill-row"><div class="hill-label">CON IA</div></div>
+    <div class="hill-row">
+      <div class="hill-label">QUIÉN</div>
+      <div class="hill-val">Un agente de soporte técnico</div>
+    </div>
+    <div class="hill-row">
+      <div class="hill-label">QUÉ</div>
+      <div class="hill-val">Resuelve tickets de soporte de clientes</div>
+    </div>
+    <div class="hill-row">
+      <div class="hill-label">GUAU</div>
+      <div class="hill-val">En menos de 15 minutos, con la IA sugiriendo soluciones probadas en casos similares históricos y el agente validando y ajustando la respuesta final</div>
+    </div>
+    <div class="hill-note">→ El Guau deja claro qué hace la IA (sugiere), qué hace el humano (valida) y cuál es el impacto medible (15 min vs 4 h)</div>
+  </div>
+
+  <div class="sl">Checklist antes de escribir una Colina para IA</div>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-title">¿Por qué IA aquí?</div>
+      <div class="pillar-body">El Guau no es alcanzable con software tradicional. La IA aporta velocidad, escala o predicción que lo hace posible.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-title">¿Qué hace el humano?</div>
+      <div class="pillar-body">El rol del humano está explícito. No es "la IA hace todo" — hay una colaboración definida.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-title">¿Es medible el Guau?</div>
+      <div class="pillar-body">El resultado tiene una métrica clara (tiempo, costo, precisión, satisfacción) que se puede verificar.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-title">¿Qué pasa si la IA falla?</div>
+      <div class="pillar-body">Hay un camino de fallback para el usuario si la IA produce un resultado incorrecto o no disponible.</div>
+    </div>
+  </div>
+
+  <div class="wb wb-teal">
+    <div class="wi">⛰️</div>
+    <div>
+      <div class="wt">Regla de oro para Colinas con IA</div>
+      <div class="wm">Si puedes lograr el Guau sin IA, no uses IA. La complejidad y los riesgos de un sistema de IA solo se justifican cuando el resultado es imposible o imprácticamente costoso de otra manera.</div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-safe"></div>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-chip').forEach(c=>c.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btn=document.querySelector(`.nav-chip[onclick*="'${id}'"]`);
+  if(btn) btn.classList.add('active');
+  history.replaceState(null,'','#'+id);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+(function(){
+  const hash=(location.hash||'').replace('#','');
+  const sections=['fundamentos','principios','responsable','confianza','modelos','equipo','aplicacion'];
+  if(hash && sections.includes(hash)) showSection(hash);
+})();
+</script>
+</body>
+</html>
